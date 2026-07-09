@@ -1,6 +1,6 @@
 # Component Review Checklist
 
-Use this for component-level review.
+Use this for component-level review. This file owns component contracts, variants, primitives, and per-component state behavior. Use `anti-slop-checklist.md` for page-level product review and `accessibility-checklist.md` for full accessibility release gates.
 
 ## Universal Component Questions
 

@@ -1,6 +1,6 @@
 # Implementation Workflow
 
-Use this when implementing or refactoring frontend UI.
+Use this when implementing or refactoring frontend UI. This file owns coding sequence and rendered verification. Use `anti-slop-checklist.md` for product/UI audit criteria, `component-review-checklist.md` for reusable control contracts, and `accessibility-checklist.md` for full accessibility gates.
 
 ## Before Coding
 

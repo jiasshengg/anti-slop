@@ -11,6 +11,12 @@ Use this skill to improve frontend UI quality without turning the work into a fi
 
 This file is the source of truth for the skill. Adapter docs and README examples should defer to this file rather than redefining the workflow.
 
+Use the lightest process that still protects the UI decision:
+
+- For single-component fixes, small contrast/spacing/state changes, or targeted code review, skip the full context inventory. State only the relevant assumption, run the defect-vs-taste test, and report what was verified.
+- For ordinary screen reviews, use the compact final shape below.
+- For high-impact findings, broad redesigns, reusable controls, design-system changes, or changes that affect task completion, accessibility, trust, or data correctness, use the full finding shape.
+
 For high-impact design critiques or implementation recommendations, use this shape:
 
 - `Severity/Product impact:` Why this deserves attention now.
@@ -68,7 +74,7 @@ Always separate:
 1. Create a context snapshot.
 2. Inspect existing product flows, routes, components, tokens, styles, accessibility patterns, and rendered behavior before inventing new patterns.
 3. Evaluate the UI in this order: task clarity, information architecture, state coverage, accessibility, visual hierarchy, design-system fit, implementation resilience, personality.
-4. For substantial work, run separate critique passes from product UX, visual design, accessibility, design-system, implementation, and skeptical anti-slop perspectives. Reconcile disagreements before editing.
+4. For substantial work, run separate critique passes from product UX, visual design, accessibility, design-system, implementation, and skeptical anti-slop perspectives. Substantial work means multi-screen flows, new visual directions, reusable primitives, design-system/token changes, or UI where mistakes could materially affect conversion, accessibility, trust, safety, money, or operational decisions. Reconcile disagreements before editing.
 5. Challenge generic fixes and generic bans. Ask what observable defect the fix or removal addresses.
 6. Preserve visual or interaction choices that improve recognition, trust, domain fit, emotional tone, memorability, or comprehension. Remove decoration only when it weakens comprehension, trust, accessibility, performance, task speed, or implementation resilience.
 7. Verify rendered behavior when implementing: multiple widths, keyboard use, focus, loading, empty, error, long content, missing content, and console errors.
@@ -93,8 +99,7 @@ Load only the references needed for the task:
 - `references/implementation-workflow.md`: when implementing or refactoring frontend code.
 - `references/accessibility-checklist.md`: required with implementation workflow for any interactive UI.
 - `references/design-system-rules.md`: when working with tokens, components, variants, themes, density, or brand systems.
-- `references/debate-summary.md`: when explaining why the skill avoids fixed aesthetic rules.
-- `references/comparison-with-other-skills.md`: when benchmarking this skill or explaining how it differs from ordinary frontend design skills.
+- `references/worked-review-example.md`: when the requested output shape is unclear or the agent needs a concrete model for one complete review.
 
 When creating or changing reusable controls, load both `references/component-review-checklist.md` and `references/design-system-rules.md`.
 

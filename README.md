@@ -9,14 +9,15 @@ It does not ban minimalism, gradients, cards, dense dashboards, editorial layout
 ## What Is Included
 
 - `SKILL.md`: portable skill entry point for AI agents.
-- `references/debate-summary.md`: synthesis of the subagent debate that shaped the skill.
 - `references/ui-principles.md`: durable UI principles separated from style preferences.
 - `references/anti-slop-checklist.md`: practical review checklist for AI-generated UI.
 - `references/component-review-checklist.md`: component-level review criteria.
 - `references/implementation-workflow.md`: workflow for designing or implementing frontend UI.
 - `references/accessibility-checklist.md`: accessibility release-gate checks.
 - `references/design-system-rules.md`: design-system guidance that does not erase product personality.
-- `references/comparison-with-other-skills.md`: benchmark comparison against other frontend/design/UI skills.
+- `references/worked-review-example.md`: one complete compact review example.
+- `docs/debate-summary.md`: background synthesis of the debate that shaped the skill.
+- `docs/comparison-with-other-skills.md`: background benchmark comparison against other frontend/design/UI skills.
 - `adapters/`: usage notes for Codex, Claude, and generic agents.
 - `.agents/skills/anti-slop/`: Codex-compatible copy of the skill.
 
@@ -72,36 +73,4 @@ Use the anti-slop skill. Separate product UX issues from visual styling and impl
 
 Source of truth: [SKILL.md](SKILL.md). The `.agents/skills/anti-slop/` copy should stay identical to the portable `SKILL.md` and `references/`.
 
-Major critiques should name observable evidence, explain the consequence, reject the tempting generic fix or ban, propose a specific better move, define acceptance criteria, identify verification, and state the tradeoff. Minor findings can be grouped.
-
-```text
-Severity/Product impact: High.
-Evidence: Primary, secondary, and tertiary actions all use the same filled style.
-Issue: The primary CTA competes with three secondary actions.
-Why it matters: Users cannot quickly identify the intended next step.
-Reject: "Make all buttons more stylish."
-Better: Give the primary action exclusive emphasis and demote secondary actions.
-Acceptance criteria: One primary action is visually dominant; secondary actions remain discoverable.
-Verification: Inspect desktop and mobile; confirm keyboard focus remains visible.
-Tradeoff: Stronger guidance, less visual symmetry.
-```
-
-## Bad vs Good Critique
-
-```text
-Bad: Make this dashboard cleaner.
-Why bad: Names a taste preference, not an observed defect.
-Better: The filter panel, chart legend, and export action compete at the same visual weight; reduce secondary control emphasis so the report status and export path are scannable first.
-```
-
-```text
-Bad: Use shadcn cards everywhere.
-Why bad: Treats a component style as a layout strategy.
-Better: Use cards for repeated project objects; keep the settings form as a continuous grouped form because it is one workflow.
-```
-
-```text
-Bad: This React Native screen needs web-style hover polish.
-Why bad: Imports a web interaction model into a touch interface.
-Better: Prioritize touch targets, pressed states, safe area spacing, dynamic type, keyboard avoidance, and accessible labels.
-```
+Major critiques should use the finding format defined in [SKILL.md](SKILL.md). For concrete examples, see [references/anti-slop-checklist.md](references/anti-slop-checklist.md) and [references/worked-review-example.md](references/worked-review-example.md).

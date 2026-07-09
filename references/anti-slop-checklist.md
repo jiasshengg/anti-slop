@@ -1,6 +1,6 @@
 # Anti-Slop Checklist
 
-Use this when reviewing AI-generated UI or vague UI advice.
+Use this when reviewing AI-generated UI or vague UI advice. This file owns product truth, information architecture, content UX, and generic-fix rejection. Use `component-review-checklist.md` for individual component contracts, `accessibility-checklist.md` for detailed accessibility gates, and `implementation-workflow.md` for coding steps.
 
 ## Product Truth
 
