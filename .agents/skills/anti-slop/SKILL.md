@@ -48,6 +48,7 @@ Before critique or implementation, capture the minimum product context:
 - `Device/context:` Desktop, mobile, field use, keyboard-heavy, touch-heavy, low bandwidth, etc.
 - `Existing personality:` What visual or interaction character should be preserved.
 - `Success criteria:` How the UI will be judged.
+- `Review access:` Source-only, screenshot-only, repo-only, or rendered UI verified.
 - `Unknowns/assumptions:` What is missing.
 
 If context is missing, state assumptions explicitly. Ask only for missing information that would materially change the UI decision.
@@ -72,6 +73,16 @@ Always separate:
 6. Preserve visual or interaction choices that improve recognition, trust, domain fit, emotional tone, memorability, or comprehension. Remove decoration only when it weakens comprehension, trust, accessibility, performance, task speed, or implementation resilience.
 7. Verify rendered behavior when implementing: multiple widths, keyboard use, focus, loading, empty, error, long content, missing content, and console errors.
 
+## When Creating New UI
+
+If the task requires inventing a new visual direction, create a brief design direction before coding:
+
+- Subject, audience, and single job.
+- Palette/token direction, type roles, layout concept, and one memorable product-specific signature element.
+- Why those choices fit the product context.
+
+Keep this optional and subordinate to product context, accessibility, existing design-system constraints, and the defect-vs-taste test. Do not require aesthetic risk for high-stakes, regulated, or expert operational UI.
+
 ## Load References
 
 Load only the references needed for the task:
@@ -83,6 +94,7 @@ Load only the references needed for the task:
 - `references/accessibility-checklist.md`: required with implementation workflow for any interactive UI.
 - `references/design-system-rules.md`: when working with tokens, components, variants, themes, density, or brand systems.
 - `references/debate-summary.md`: when explaining why the skill avoids fixed aesthetic rules.
+- `references/comparison-with-other-skills.md`: when benchmarking this skill or explaining how it differs from ordinary frontend design skills.
 
 When creating or changing reusable controls, load both `references/component-review-checklist.md` and `references/design-system-rules.md`.
 

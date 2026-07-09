@@ -16,6 +16,7 @@ It does not ban minimalism, gradients, cards, dense dashboards, editorial layout
 - `references/implementation-workflow.md`: workflow for designing or implementing frontend UI.
 - `references/accessibility-checklist.md`: accessibility release-gate checks.
 - `references/design-system-rules.md`: design-system guidance that does not erase product personality.
+- `references/comparison-with-other-skills.md`: benchmark comparison against other frontend/design/UI skills.
 - `adapters/`: usage notes for Codex, Claude, and generic agents.
 - `.agents/skills/anti-slop/`: Codex-compatible copy of the skill.
 
@@ -43,7 +44,7 @@ Use the anti-slop skill. Separate product UX issues from visual styling and impl
 
 ## Core Rule
 
-Source of truth: [SKILL.md](/Users/jiasshengg/Documents/Personal/Projects/Skills/anti-slop/SKILL.md). The `.agents/skills/anti-slop/` copy should stay identical to the portable `SKILL.md` and `references/`.
+Source of truth: [SKILL.md](SKILL.md). The `.agents/skills/anti-slop/` copy should stay identical to the portable `SKILL.md` and `references/`.
 
 Major critiques should name observable evidence, explain the consequence, reject the tempting generic fix or ban, propose a specific better move, define acceptance criteria, identify verification, and state the tradeoff. Minor findings can be grouped.
 

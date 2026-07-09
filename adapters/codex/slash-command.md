@@ -1,5 +1,7 @@
 # `/anti-slop`
 
+This is an optional slash-command adapter. The skill itself is `anti-slop` in `SKILL.md`.
+
 Use this command text in environments that support custom slash commands.
 
 ```text
