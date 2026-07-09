@@ -18,6 +18,7 @@ It does not ban minimalism, gradients, cards, dense dashboards, editorial layout
 - `references/worked-review-example.md`: one complete compact review example.
 - `docs/debate-summary.md`: background synthesis of the debate that shaped the skill.
 - `docs/comparison-with-other-skills.md`: background benchmark comparison against other frontend/design/UI skills.
+- `scripts/sync-mirror.sh`: refreshes `.agents/skills/anti-slop/` from `SKILL.md` and `references/`.
 - `adapters/`: usage notes for Codex, Claude, and generic agents.
 - `.agents/skills/anti-slop/`: Codex-compatible copy of the skill.
 
@@ -41,6 +42,12 @@ For Codex, copy or keep the mirrored skill at:
 
 ```text
 .agents/skills/anti-slop/
+```
+
+After editing `SKILL.md` or `references/`, run:
+
+```sh
+scripts/sync-mirror.sh
 ```
 
 For other agents, install the repo as a skill if the agent supports filesystem skills. If not, provide `SKILL.md` plus only the reference file needed for the task.
