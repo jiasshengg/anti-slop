@@ -20,6 +20,32 @@ It does not ban minimalism, gradients, cards, dense dashboards, editorial layout
 - `adapters/`: usage notes for Codex, Claude, and generic agents.
 - `.agents/skills/anti-slop/`: Codex-compatible copy of the skill.
 
+## Setup
+
+Use the repo root as the portable skill package: keep `SKILL.md` and `references/` together.
+
+After this repo is pushed to GitHub, users with the Skills CLI can install from the repository:
+
+```sh
+npx skills add jiasshengg/anti-slop
+```
+
+To target a specific agent, use the agent flags supported by your installed Skills CLI version, for example:
+
+```sh
+npx skills add jiasshengg/anti-slop -a claude-code
+```
+
+For Codex, copy or keep the mirrored skill at:
+
+```text
+.agents/skills/anti-slop/
+```
+
+For other agents, install the repo as a skill if the agent supports filesystem skills. If not, provide `SKILL.md` plus only the reference file needed for the task.
+
+Slash commands are optional. To use `/anti-slop`, configure the prompt text in `adapters/codex/slash-command.md` or adapt it for your agent.
+
 ## Invocation
 
 Use the skill when asking an agent to design, review, or implement frontend UI:
