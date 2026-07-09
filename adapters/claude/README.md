@@ -1,6 +1,18 @@
 # Claude Adapter
 
-Use the skill as project instructions or paste `SKILL.md` plus the relevant reference files into Claude.
+Install the skill as a personal Claude Code skill when possible:
+
+```text
+~/.claude/skills/anti-slop/
+```
+
+or as a project-local Claude Code skill:
+
+```text
+<project>/.claude/skills/anti-slop/
+```
+
+If filesystem skills are unavailable, paste `SKILL.md` plus the relevant reference files into Claude.
 
 Invocation examples:
 
