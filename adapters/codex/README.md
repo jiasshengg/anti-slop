@@ -1,12 +1,12 @@
 # Codex Adapter
 
-Install or copy the skill to:
+Install with the Skills CLI, which places the skill in your project's `.agents/skills/anti-slop/`:
 
-```text
-.agents/skills/anti-slop/
+```sh
+npx skills add jiasshengg/anti-slop -a codex
 ```
 
-The Codex-compatible copy in this repo is already present at that path.
+Or copy `skills/anti-slop/` from this repo to `.agents/skills/anti-slop/` manually.
 
 Invoke it by naming the skill:
 

@@ -1,62 +1,34 @@
 # anti-slop
 
-`anti-slop` is a portable AI agent skill for designing, reviewing, and implementing higher-quality frontend UI without forcing a single aesthetic.
+A portable AI agent skill for designing, reviewing, and implementing higher-quality frontend UI — without forcing a single aesthetic.
 
-The skill exists to stop common AI-generated UI failures: vague product framing, dashboards with fake data, cards used as default wrappers without object boundaries, decorative gradients without a job, missing states, inaccessible controls, brittle layouts, and generic advice such as "make it modern" or "make it beautiful".
+## Why
 
-It does not ban minimalism, gradients, cards, dense dashboards, editorial layouts, playful interfaces, or opinionated brand expression. It asks whether each choice fits the product, user task, accessibility needs, design system, and implementation constraints.
+AI-generated UI tends to fail in predictable ways:
 
-## What Is Included
+- Vague product framing and dashboards full of fake data
+- Cards as the default wrapper with no real object boundaries
+- Decorative gradients with no job to do
+- Missing loading/empty/error states and inaccessible controls
+- Brittle layouts and generic advice like "make it modern"
 
-- `SKILL.md`: portable skill entry point for AI agents.
-- `references/ui-principles.md`: durable UI principles separated from style preferences.
-- `references/anti-slop-checklist.md`: practical review checklist for AI-generated UI.
-- `references/component-review-checklist.md`: component-level review criteria.
-- `references/implementation-workflow.md`: workflow for designing or implementing frontend UI.
-- `references/accessibility-checklist.md`: accessibility release-gate checks.
-- `references/design-system-rules.md`: design-system guidance that does not erase product personality.
-- `references/worked-review-example.md`: one complete compact review example.
-- `docs/debate-summary.md`: background synthesis of the debate that shaped the skill.
-- `docs/comparison-with-other-skills.md`: background benchmark comparison against other frontend/design/UI skills.
-- `scripts/sync-mirror.sh`: refreshes `.agents/skills/anti-slop/` from `SKILL.md` and `references/`.
-- `adapters/`: usage notes for Codex, Claude, and generic agents.
-- `.agents/skills/anti-slop/`: Codex-compatible copy of the skill.
+`anti-slop` catches these. It does **not** ban minimalism, gradients, cards, dense dashboards, or playful, opinionated design — it just asks whether each choice fits the product, the user's task, accessibility needs, the design system, and implementation constraints.
 
-## Setup
+## Quick Start
 
-Use the repo root as the portable skill package: keep `SKILL.md` and `references/` together.
-
-After this repo is pushed to GitHub, users with the Skills CLI can install from the repository:
+Install with the [Skills CLI](https://github.com/vercel-labs/skills):
 
 ```sh
 npx skills add jiasshengg/anti-slop
 ```
 
-To target a specific agent, use the agent flags supported by your installed Skills CLI version, for example:
+Target a specific agent:
 
 ```sh
 npx skills add jiasshengg/anti-slop -a claude-code
 ```
 
-For Codex, copy or keep the mirrored skill at:
-
-```text
-.agents/skills/anti-slop/
-```
-
-After editing `SKILL.md` or `references/`, run:
-
-```sh
-scripts/sync-mirror.sh
-```
-
-For other agents, install the repo as a skill if the agent supports filesystem skills. If not, provide `SKILL.md` plus only the reference file needed for the task.
-
-Slash commands are optional. To use `/anti-slop`, configure the prompt text in `adapters/codex/slash-command.md` or adapt it for your agent.
-
-## Invocation
-
-Use the skill when asking an agent to design, review, or implement frontend UI:
+Then invoke it when designing, reviewing, or implementing UI:
 
 ```text
 $anti-slop review this dashboard for generic AI UI issues before editing it
@@ -68,16 +40,38 @@ Where slash commands are supported:
 /anti-slop redesign this settings flow; preserve the current product personality
 ```
 
-`/anti-slop` is an optional slash-command adapter that expands to a prompt using the `anti-slop` skill; it is not a separate skill.
-
-For generic agents, mention the skill by name:
+For agents without skill support, just mention it by name:
 
 ```text
 Use the anti-slop skill. Separate product UX issues from visual styling and implementation concerns.
 ```
 
+> `/anti-slop` is an optional slash-command adapter that expands to a prompt using the skill — it is not a separate skill. Configure it via `adapters/codex/slash-command.md` or adapt it for your agent.
+
+## Manual Setup
+
+The skill lives in `skills/anti-slop/` — that directory is the portable package. If your agent supports filesystem skills, copy it into the agent's skills directory (e.g. `.claude/skills/` or `.agents/skills/`). Keep `SKILL.md` and `references/` together.
+
+If your agent has no skill support, provide `SKILL.md` plus only the reference file needed for the task.
+
+## What's Inside
+
+| Path | Purpose |
+|------|---------|
+| `skills/anti-slop/SKILL.md` | Skill entry point (source of truth) |
+| `skills/anti-slop/references/ui-principles.md` | Durable UI principles, separated from style preferences |
+| `skills/anti-slop/references/anti-slop-checklist.md` | Practical review checklist for AI-generated UI |
+| `skills/anti-slop/references/component-review-checklist.md` | Component-level review criteria |
+| `skills/anti-slop/references/implementation-workflow.md` | Workflow for designing or implementing frontend UI |
+| `skills/anti-slop/references/accessibility-checklist.md` | Accessibility release-gate checks |
+| `skills/anti-slop/references/design-system-rules.md` | Design-system guidance that keeps product personality |
+| `skills/anti-slop/references/worked-review-example.md` | One complete, compact review example |
+| `docs/debate-summary.md` | Background synthesis of the debate that shaped the skill |
+| `docs/comparison-with-other-skills.md` | Benchmark comparison against other frontend/UI skills |
+| `adapters/` | Usage notes for Codex, Claude, and generic agents |
+
 ## Core Rule
 
-Source of truth: [SKILL.md](SKILL.md). The `.agents/skills/anti-slop/` copy should stay identical to the portable `SKILL.md` and `references/`.
+[skills/anti-slop/SKILL.md](skills/anti-slop/SKILL.md) is the source of truth; adapter docs and README examples defer to it.
 
-Major critiques should use the finding format defined in [SKILL.md](SKILL.md). For concrete examples, see [references/anti-slop-checklist.md](references/anti-slop-checklist.md) and [references/worked-review-example.md](references/worked-review-example.md).
+Major critiques should use the finding format defined in `SKILL.md`. For concrete examples, see the [anti-slop checklist](skills/anti-slop/references/anti-slop-checklist.md) and the [worked review example](skills/anti-slop/references/worked-review-example.md).
