@@ -1,6 +1,6 @@
 # UI Principles
 
-Use this reference when setting design direction, justifying tradeoffs, or testing whether a design decision violates durable human-factors principles. Apply `SKILL.md` for the canonical Defect vs Taste Test, Personality Test, and interactive state list.
+Use this reference when justifying tradeoffs or testing whether a design decision violates durable human-factors principles. Apply `SKILL.md` for the canonical Defect vs Taste Test, Personality Test, and interactive state list. To choose a direction for new UI, use `visual-direction.md`.
 
 ## Timeless Principles & Falsifiable Tests
 

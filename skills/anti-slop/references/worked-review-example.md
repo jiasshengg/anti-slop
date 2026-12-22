@@ -71,10 +71,10 @@ Emit or lock in internally before writing a new screen from scratch:
 
 ```text
 Pre-flight plan (API Key Management View):
-1. First screen & job: Open directly on active API keys table + "Create key" primary CTA (no hero banner or 4-card KPI strip).
+1. Surface and primary object: Work tool. Opens directly on active API keys table + "Create key" primary CTA (no hero banner or 4-card KPI strip).
 2. Reuse & stack: Reuse existing `Table`, `Dialog`, `Badge`, and semantic tokens; no new npm packages.
 3. Subtraction list: Omit unbacked global search, notification bell, and decorative sparklines.
-4. Surface & spatial rhythm: Inline scope/last-used scanning in table; modal dialog ONLY for one-time secret reveal and typed-name revocation confirm; single flat table surface (no card-in-card wrapper).
+4. Interaction surface & spatial rhythm: Inline scope/last-used scanning in table; modal dialog ONLY for one-time secret reveal and typed-name revocation confirm; single flat table surface (no card-in-card wrapper).
 5. States & adversarial data: Handle loading skeleton, load/revoke error recovery, permission-limited read-only viewer, 0 keys (empty state + docs link + Create CTA), 1 key, 80 keys, long descriptions (`min-w-0`), middle-truncated monospace key ID (`sk_live_...9f2a`) with copy button, and pessimistic revoke lock.
 6. Chosen visual direction: Existing design system, so no new direction needed. High-stakes security admin view—reuse existing neutral system tokens and monospace credential styling; skip decorative aesthetic risk.
 ```

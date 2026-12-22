@@ -15,7 +15,7 @@ Define tokens by **semantic role and relational tier**, never vibe labels (`prem
 - **Relational spacing tiers:** Define spacing by structural relationship—`micro` (icon-to-label, label-to-input), `component` (control/card padding), `group` (between sibling fields/cards), `section` (between distinct task groups), and `layout` (outer gutters)—so `intra-group < inter-group` proximity holds automatically instead of collapsing into `p-6 gap-6` everywhere.
 - **Typography & layout-measure tokens:**
   - Limit the design system to a tight set of semantic type roles (`display`, `heading`, `title`, `body`, `label`, `meta`, `code`)—with any individual component typically using 3–4—creating hierarchy through weight, tone, and spacing before adding intermediate pixel sizes.
-  - Encode figure styles explicitly: proportional figures for narrative prose vs. `tabular-nums` for metrics, prices, tables, timestamps, and live counters.
+  - Encode figure styles explicitly: proportional figures for narrative prose vs. `tabular-nums` for numeric table columns and live counters, not whole tables or pages.
   - Separate `prose` reading measure (`45–75ch`, `~65ch` target) from wide `app/grid` container widths.
 - **Geometry, motion & layering tokens:** Include radius (respecting concentric nesting `inner = max(0, outer - padding)`), border width, opacity, compositor-safe motion durations/easings, density modes, breakpoints, and a documented semantic `z-index` scale (base, sticky, dropdown, drawer/modal, toast, tooltip) to prevent arbitrary `z-[9999]` wars.
 

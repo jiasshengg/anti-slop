@@ -82,7 +82,7 @@ Always separate:
    - *Accessibility:* Native semantics, keyboard reachability, visible focus, WCAG 2.2 AA + dark-mode optical comfort, target sizes, `200%` zoom.
    - *Spatial & visual craft:* Intra-group spacing < inter-group spacing; ≤2 nested enclosed containers by default; clear type roles; `tabular-nums` where numbers are compared vertically or update live; one primary action per view; icons and badges only where they encode status, type, or action. For new looks, the sibling test.
    - *Implementation & personality:* Resilient flex/grid wrapping, clean theme tokens, earned domain character preserved.
-4. **Reconcile lenses on substantial work:** For multi-screen flows, new visual directions, reusable primitives, token changes, or high-stakes workflows, cross-check UX, visual craft, accessibility, design system, implementation, and first/second-order slop—and surface **only the real conflicts and tradeoff decisions**, not six separate essays.
+4. **Reconcile lenses on substantial work:** For multi-screen flows, new visual directions, reusable primitives, token changes, or high-stakes workflows, cross-check UX, visual craft, accessibility, design system, implementation, and the four failures above—and surface **only the real conflicts and tradeoff decisions**, not six separate essays.
 5. **Challenge vague fixes and dogmatic bans:** Require an observable defect before adding or removing patterns.
 6. **Verify:** Test rendered behavior across widths, keyboard, states, adversarial content, and console errors—or run the source-only code-smell audit when unrendered.
 
