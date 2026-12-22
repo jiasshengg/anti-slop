@@ -5,13 +5,14 @@ description: Use when designing, building, redesigning, reviewing, or auditing f
 
 # anti-slop
 
-Improve frontend UI quality without forcing a fixed visual template. Do not assume minimalism, Apple-style clean, dark SaaS, editorial serifs, brutalism, bento grids, shadcn defaults, gradients, no gradients, cards, or no cards is inherently right.
+Improve frontend UI quality without forcing a fixed visual template. No style is inherently right: not minimalism, dark SaaS, editorial serifs, brutalism, bento grids, or library defaults, and not their absence.
 
-Guard against **two orders of AI UI slop** and **token-space visual blindness**:
+Guard against four failures:
 
-- **First-order default slop (statistical median):** Unrequested KPI strips and hero wrappers inside utility apps, nested card-in-card borders, uniform `p-6 gap-6` spacing, inert Potemkin controls, tautological copy, 3-item happy-path mock data, purple/glow/`✨` clichés, and unconfigured starter tokens.
-- **Second-order overcorrection slop (dogmatic "taste" templates):** Swapping one monoculture for another—forcing editorial serifs and gallery whitespace onto dense tools, warm-cream/terracotta clichés, fake `SYS // 01` terminal cosplay, double-bezel bento boxes on linear workflows, scroll-jacking or perpetual motion loops, and low-contrast "luxury" gray or grain overlays that fail readability.
-- **Token-space blindness:** Generating or reviewing code without rendered inspection hides spatial collisions, clipping, halation, broken sticky/overflow rules, and alignment drift. Verify rendered UI whenever possible; when restricted to source code, run an explicit static code-smell audit and state what was not rendered.
+- **Default slop:** unrequested heroes and KPI strips, nested cards, uniform spacing, dead controls, echoed copy, tidy three-item demo data, and unconfigured starter tokens.
+- **Overcorrection slop:** a "tasteful" template swapped in for the default one, applied without regard to the product.
+- **Convergence:** each screen is acceptable alone, but unrelated products share the same ground, ink, accent, type, layout, and metaphor. Prohibitions do not fix this, because the model moves to its next default. Choosing a direction deliberately does.
+- **Token-space blindness:** judging UI from code hides collisions, clipping, and drift. Render it when possible; otherwise run the source-only audit and say what was not rendered.
 
 Default rules assume **web DOM/CSS**. For React Native or native mobile UI, translate browser/HTML checks into platform equivalents (native primitives, accessibility roles/labels, safe areas, Dynamic Type, hit targets, keyboard avoidance, reduced motion).
 
@@ -79,7 +80,7 @@ Always separate:
    - *Product truth & IA:* Opens on the real job; zero dead Potemkin chrome; metrics declare baseline/timeframe; editing surface matches task weight.
    - *State & recovery:* Canonical states covered; mutations handle pending, rollback/error, undo/confirm proportional to blast radius, and focus/URL continuity.
    - *Accessibility:* Native semantics, keyboard reachability, visible focus, WCAG 2.2 AA + dark-mode optical comfort, target sizes, `200%` zoom.
-   - *Spatial & visual craft:* Intra-group spacing < inter-group spacing; ≤2 nested enclosed containers by default; clear type roles + `tabular-nums` on comparative numbers; focal CTA emphasis; intentional badge and icon density.
+   - *Spatial & visual craft:* Intra-group spacing < inter-group spacing; ≤2 nested enclosed containers by default; clear type roles; `tabular-nums` where numbers are compared vertically or update live; one primary action per view; icons and badges only where they encode status, type, or action. For new looks, the sibling test.
    - *Implementation & personality:* Resilient flex/grid wrapping, clean theme tokens, earned domain character preserved.
 4. **Reconcile lenses on substantial work:** For multi-screen flows, new visual directions, reusable primitives, token changes, or high-stakes workflows, cross-check UX, visual craft, accessibility, design system, implementation, and first/second-order slop—and surface **only the real conflicts and tradeoff decisions**, not six separate essays.
 5. **Challenge vague fixes and dogmatic bans:** Require an observable defect before adding or removing patterns.
@@ -89,20 +90,23 @@ Always separate:
 
 Before writing UI code, lock in six brief commitments:
 
-1. **Primary object & first screen:** Start directly on the user's task (no marketing hero, cheerleading greeting, or 4-KPI strip unless the job is marketing or executive summary).
+1. **Surface and primary object:** Name the surface (work tool, consumer app, marketing page, or content). Apps open directly on the user's task, with no marketing hero, greeting, or KPI strip unless that is the job. Marketing pages open on what it is, who it is for, and one next step.
 2. **Reuse & stack honesty:** Reuse existing repo primitives/tokens and verify installed packages and Tailwind/CSS version before importing icons, motion libraries, or utilities.
-3. **Subtraction list (what not to render):** Omit unbacked search bars, notification bells, stubbed `...` menus, fake live badges, and `AI ✨` chat chrome where deterministic controls are faster.
-4. **Surface & spatial rhythm:** Pick the lightest interaction surface (inline, popover, drawer, modal, or dedicated route); enforce tighter inner spacing than outer gaps; separate sections with space/alignment/tone before stacking borders.
-5. **States & adversarial data:** Implement the canonical states for interactive views and test/seed realistic uneven data (0, 1, many; long unbroken strings; missing optional fields; skewed numbers) instead of 3 neat mock items.
-6. **Earned visual direction (when inventing a look):** Define palette/surface tokens, 3–4 per-component type roles, layout structure, and a cohesive product-grounded signature direction (typically one focal detail on utility tools)—subordinate to readability, speed, and existing brand rules. Skip aesthetic risk on high-stakes or expert operational tools.
+3. **Subtraction list (what not to render):** Omit unbacked search bars, notification bells, stubbed `...` menus, fake live badges, and AI chat chrome where deterministic controls are faster. Omit invented proof, features, and claims.
+4. **Interaction surface & spatial rhythm:** Pick the lightest interaction surface (inline, popover, drawer, modal, or dedicated route); keep inner spacing tighter than outer gaps; separate sections with space/alignment/tone before stacking borders.
+5. **States & adversarial data:** Implement the canonical states that can actually occur here, and seed realistic uneven data (0, 1, many; long strings; missing optional fields; skewed numbers).
+6. **Chosen visual direction:** Follow the existing design system if there is one. Otherwise work through `references/visual-direction.md`: record both reflexes, deal random constraints with `scripts/deal.py`, draft three genuinely different directions, run the sibling test, then commit in writing. Expression stays subordinate to readability and speed. High-stakes and expert tools need restraint, but restraint is also a direction to choose, not a palette to inherit.
+
+After building, run the **Render Critique** in the same file.
 
 ## Load References
 
 Load only the files needed for the current task:
 
-- **Creating new UI or redesigning screens:** `references/implementation-workflow.md` + `references/anti-slop-checklist.md` + `references/accessibility-checklist.md` (add `references/design-system-rules.md` if touching tokens or shared primitives).
+- **Creating new UI or redesigning screens:** before coding, `references/visual-direction.md` + `references/implementation-workflow.md` + `references/accessibility-checklist.md`. After the first render, `references/anti-slop-checklist.md` as a review list. Add `references/component-review-checklist.md` only for complex tables, filters, overlays, or charts, and `references/design-system-rules.md` only when defining tokens or shared primitives.
 - **Auditing screens or rejecting generic/overcorrected UI:** `references/anti-slop-checklist.md`.
-- **Setting visual direction or evaluating design tradeoffs:** `references/ui-principles.md`.
+- **Setting or changing visual direction:** `references/visual-direction.md`.
+- **Evaluating design tradeoffs:** `references/ui-principles.md`.
 - **Creating or reviewing reusable controls, charts, filters, modals, or tables:** `references/component-review-checklist.md` + `references/design-system-rules.md`.
 - **Implementing or refactoring frontend code:** `references/implementation-workflow.md` + `references/accessibility-checklist.md`.
 - **Accessibility release-gate audit:** `references/accessibility-checklist.md`.
@@ -122,7 +126,8 @@ Keep or strengthen personality when it improves domain recognition, trust, memor
 
 - Do not wrap an application workflow in a marketing landing page unless asked.
 - Do not render dead Potemkin controls or ungrounded metrics/scores to make a screen look "complete."
-- Do not replace one AI cliché with an equally generic "anti-slop" aesthetic recipe.
+- Do not replace one AI cliché with an equally generic "anti-slop" aesthetic recipe, including the habits this skill's own examples suggest.
+- Do not invent customers, quotes, metrics, features, or legal claims.
 - Do not ship only the happy path or 3-item uniform demo data for interactive UI.
 - Do not sacrifice labels, semantics, keyboard focus, contrast, or `prefers-reduced-motion` for visual flair.
 - Do not claim visual QA without reporting exactly what was and was not verified.

@@ -11,7 +11,7 @@ Define tokens by **semantic role and relational tier**, never vibe labels (`prem
 - **Chromatic budget & status separation:** Separate `action-primary` tokens from `surface-tint`, `brand-decorative`, and `status` (`danger`, `warning`, `success`, `info`) tokens.
   - Do not bind borders, icons, pills, section backgrounds, and primary CTAs to one raw accent hex.
   - On operational surfaces with status/alert semantics, do not recycle `danger`/`warning`/`success` hues for neutral categorical tags.
-  - On dark surfaces, desaturate/adapt high-chroma light-mode accents and pastel badge fills so they do not vibrate (chromostereopsis) or overpower primary copy.
+  - On dark surfaces, desaturate/adapt high-chroma light-mode accents and pastel badge fills so they do not appear to vibrate or overpower primary copy.
 - **Relational spacing tiers:** Define spacing by structural relationship—`micro` (icon-to-label, label-to-input), `component` (control/card padding), `group` (between sibling fields/cards), `section` (between distinct task groups), and `layout` (outer gutters)—so `intra-group < inter-group` proximity holds automatically instead of collapsing into `p-6 gap-6` everywhere.
 - **Typography & layout-measure tokens:**
   - Limit the design system to a tight set of semantic type roles (`display`, `heading`, `title`, `body`, `label`, `meta`, `code`)—with any individual component typically using 3–4—creating hierarchy through weight, tone, and spacing before adding intermediate pixel sizes.

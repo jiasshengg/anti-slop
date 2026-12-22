@@ -4,6 +4,8 @@ Use this file to diagnose AI-generated UI tells, product-truth failures, microco
 
 ## First-Order vs Second-Order Slop Scan
 
+When creating UI, use this file after the first render; `visual-direction.md` covers what to do beforehand. A tell is a reason to look again, not proof of a defect. Clusters of unchosen traits matter more than any single one.
+
 Run the **Competitor & Template Swap Test**: if you replaced the brand name and domain nouns, would this UI look like either a default LLM starter template or a generic "agency taste" template?
 
 ### First-Order Default Slop (Statistical Median)
@@ -16,9 +18,28 @@ Run the **Competitor & Template Swap Test**: if you replaced the brand name and 
 ### Second-Order Overcorrection Slop ("Taste-Template" Dogma)
 - **Editorial/luxury cosplay inside tools:** Giant `clamp()` display serifs, single colored italic-serif accent words (*"Operate with *precision*"*), warm-cream/terracotta fallback palettes, and `py-32` gallery spacing applied to repeat-use operational apps, starving above-the-fold data density.
 - **Fake brutalist / HUD cosplay:** Decorative `[ SYS // 01 ]`, `REV 2.6`, ASCII crosshairs, barcodes, scanlines, or ALL-CAPS micro-labels added to products where they carry zero domain, cultural, or editorial meaning.
-- **Bento & double-bezel bloat:** Wrapping linear workflows, forms, or tabular comparisons in nested double-bezel `rounded-[2.5rem]` bento collages with uneven empty dead zones.
-- **Performative motion & scroll-jacking:** Perpetual loops on active cards (self-sorting lists, bouncing chevrons, typewriter inputs, cursor glows), `ScrollTrigger` pinning, `opacity: 0.1` scroll-scrubbed text, or slow `blur()` entrance reveals that delay reading and fail WCAG 2.2.2 / reduced motion.
+- **Black plus acid:** Near-black ground, one neon accent, colored glows, and gray body text on products with no reason to be dark.
+- **Broadsheet by reflex:** Hairline rules, zero radius, and newspaper columns where nothing about the subject is editorial.
+- **Bento by reflex:** Linear workflows, forms, or comparisons cut into mismatched tiles with empty dead zones.
+- **Performative motion & scroll-jacking:** Perpetual loops, typewriter inputs, cursor glows, `ScrollTrigger` pinning, `opacity: 0.1` scroll-scrubbed text, or slow `blur()` entrance reveals that delay reading or ignore reduced-motion preferences.
 - **"Taste-first" contrast loss:** Warm muted gray-on-bone text, low-contrast red accents on black, full-screen SVG noise/grain, or background photos behind body prose pushing effective contrast below 4.5:1.
+
+### Convergence And Small Tells (reviewed December 2026)
+
+These are current habits, drawn from designer write-ups, vendor guidance, and our own test builds. Each is fine when chosen for a reason.
+
+- **House palette:** The same faintly tinted off-white, near-black ink of the same tint, and lone accent across unrelated products, or the usual escape from it: saturated blue, yellow highlight, and heavy grotesque headlines.
+- **Name-as-concept:** The hero or signature graphic illustrates the product's name or the category's most obvious symbol.
+- **Meta furniture:** Tiny all-caps or monospace eyebrows over every heading, `A · B · C` detail strings on every row, `//` prefixes, and `01 / 02 / 03` on things that are not a sequence.
+- **Accent word:** One headline word in a different color or style.
+- **Uniform softness:** One radius, one shadow, and pill buttons on every element whatever its role.
+- **Reflex details:** `→` on every link, emoji as icons, colored top or left edges on cards, the same fade-up on every section, hover-lift on things that are not clickable.
+- **Stock marketing order:** Stat banner, three steps, three features, three prices with "Most popular", FAQ, closing banner that repeats the hero.
+- **Narrating copy:** Text that explains the interface ("Select a row to see details" beside obvious rows) or the build ("processed locally", "no mock data", raw field names as labels).
+- **Copy rhythm:** Short paired sentences as headlines ("X first. Then Y."), "No X. No Y.", and reflexive groups of three.
+- **Invented proof:** Fabricated testimonials, logos, statistics, prices, features, or legal terms.
+
+After removing a tell, check what took its place.
 
 ## Product Truth & Potemkin Audit
 
@@ -41,7 +62,7 @@ Map before restyling:
 
 ## Content UX & AI-Chrome Discipline
 
-- **Information-Gain ("Delete It") & 3-Layer Echo Scan:** Check Page Title → Subtitle → Section/Card Title → Empty State. If a subtitle only echoes the heading (`Team Members` → *"Manage your team members and roles"* → `Team Overview`), delete it or replace it with live decision context (`12 active · 2 pending invites`).
+- **Information-Gain ("Delete It") & 3-Layer Echo Scan:** Check Page Title → Subtitle → Section/Card Title → Empty State. If a subtitle only echoes the heading (`Team Members` → *"Manage your team members and roles"* → `Team Overview`), delete it or replace it with information the user needs for a decision here.
 - **Return-Frequency Voice Test:** Reserve welcome banners and value-prop cheerleading (*"Welcome back, Sarah! 👋 Supercharge your day"*) for marketing or dismissible first-run onboarding—never permanent chrome above daily tools.
 - **No-Hype & Competitor-Swap Copy:** Use domain nouns and consequence-specific verbs (`Approve 4 payouts`, `Revoke API key`). Cut buzzwords (*seamless, supercharge, unlock insights, elevate, magic, next-gen*) and formulaic *"It's not just X — it's Y"* filler.
 - **Deterministic vs. Stochastic (`AI ✨`) Control Test:**
@@ -52,7 +73,7 @@ Map before restyling:
 
 ## Visual & Spatial Structure (Aesthetic-Agnostic Tests)
 
-- **Containment depth (≤2 enclosed levels default):** Escalate grouping through *whitespace → alignment → surface tone → border*. Flag 3+ stacked padded/shadowed visual enclosures (canvas → card → inner box → item card) or redundant `border + shadow + fill` on the same wrapper. *(Exception: intentional flat hairline/brutalist grids where 1px rules replace padding gaps as structural dividers rather than box-in-box cards.)*
+- **Containment depth (≤2 enclosed levels default):** Escalate grouping through *whitespace → alignment → surface tone → border*. Flag 3+ stacked padded/shadowed visual enclosures (canvas → card → inner box → item card) or redundant `border + shadow + fill` on the same wrapper. *(Flat hairline grids are a valid alternative when the brief or domain gives a reason for them.)*
 - **Proximity ratio (`intra-group < inter-group`):** Label-to-control gap must be tighter than field-to-field gap; internal card padding and item gaps must bind related content more tightly than inter-section spacing (never uniform `p-6 gap-6` everywhere).
 - **Earned equal grids & Bento layouts:** Use equal-width 3-card grids, KPI strips, or Bento mosaics only when items are parallel peers meant for comparison. Flag forced `h-full` empty voids, sequential steps broken into grids, or trivial metadata given equal area to core alerts.
 - **Alignment rails & laptop fold budget:** Trace shared left/right edges across header, filters, and content (eliminate accidental 2–8px padding drift). At `1280×720`, persistent chrome in repeat-use tools must not push the primary working object or first data rows below the fold.

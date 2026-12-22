@@ -4,14 +4,7 @@ Use this reference when building, refactoring, or auditing frontend code. This f
 
 ## Before Coding (Creation & Refactor Pre-Flight)
 
-Establish `SKILL.md`'s `Context Snapshot` (or single assumption for small fixes), then lock in `SKILL.md`'s **6-point Pre-Flight**:
-
-1. **Primary object & first screen:** Open directly on the user's task—no unrequested marketing hero, greeting banner, or 4-KPI strip.
-2. **Reuse & stack honesty:** Inspect routes, tokens, primitives, `package.json`, and CSS/Tailwind version (Tailwind v3 `tailwind.config.*` vs. v4 `@import "tailwindcss"` / `@theme` / `@custom-variant dark`) before importing packages or utilities.
-3. **Subtraction list:** Omit unbacked Potemkin chrome (inert search, fake notification bells, stubbed `...` menus, fake live dots, unearned `AI ✨` chat boxes).
-4. **Surface & spatial rhythm:** Pick the lightest editing surface (inline/popover/drawer/modal/route); keep `intra-group < inter-group` spacing and ≤2 default nested enclosures.
-5. **States & adversarial data:** Cover `SKILL.md`'s canonical state set and seed realistic 7-class fixture data (`anti-slop-checklist.md`) instead of 3 uniform mock items.
-6. **Earned visual direction:** Set palette/surface tokens, 3–4 per-component type roles, and a cohesive domain-grounded signature direction (skip aesthetic risk on high-stakes or expert operational tools).
+Establish `SKILL.md`'s `Context Snapshot` (or a single assumption for small fixes) and its **6-point Pre-Flight**. When reusing the stack, check whether Tailwind is v3 (`tailwind.config.*`) or v4 (`@import "tailwindcss"`, `@theme`, `@custom-variant dark`) before writing utilities.
 
 ## During Coding (Resilient DOM, CSS & Optics)
 
@@ -25,7 +18,7 @@ Establish `SKILL.md`'s `Context Snapshot` (or single assumption for small fixes)
   - Do **not** slap `overflow-x: hidden` or `overflow: hidden` onto `<main>`/page wrappers to hide overflow—it creates a scroll container that silently breaks `position: sticky` headers/rails and clips focus rings. Fix the overflowing child first, or use `overflow-x: clip` when axis clipping is genuinely required.
   - Render modals, drawers, popovers, and tooltips through portals (`document.body` / top layer); placing `position: fixed` inside an ancestor with `transform`, `filter`, or `backdrop-filter` traps it inside that ancestor instead of the viewport.
 - **Typography, numeric & geometric craft:**
-  - Apply `font-variant-numeric: tabular-nums` to table numbers, KPIs, prices, timestamps, and live counters (leave running body prose proportional).
+  - Apply `font-variant-numeric: tabular-nums` to numeric table columns and live counters, not to whole tables or pages. Some fonts also widen periods, commas, and spaces in tabular mode, so check decimals in the render.
   - Constrain continuous reading prose to `45–75ch` (`~65ch` target, e.g., `max-w-[65ch]`) while letting tables, code, and dense grids use full container width; apply `text-wrap: balance` to multi-line headings and `text-wrap: pretty` to short descriptions where helpful.
   - Keep mobile form input text `>=16px` to prevent iOS Safari focus zoom; avoid fixed `height` on text containers so localized copy and `200%` zoom never clip.
   - Keep nested rounded containers optically concentric (`innerRadius = max(0, outerRadius - padding)`).
@@ -48,7 +41,7 @@ Establish `SKILL.md`'s `Context Snapshot` (or single assumption for small fixes)
 
 ### 1. Rendered Verification (Preferred Whenever Runnable)
 Start or open the rendered UI and inspect:
-- **Viewports & fold:** `375px` (mobile), `768px` (tablet), `1280×720` (laptop above-the-fold workflow check), `1440px+` (wide prose `ch` measure check), plus awkward intermediate widths (`~520px`, `~900px`).
+- **Viewports & fold:** `320px` (reflow), `375px` (mobile), `768px` (tablet), `1280×720` (laptop above-the-fold workflow check), `1440px+` (wide prose `ch` measure check), plus awkward intermediate widths (`~520px`, `~900px`).
 - **Interaction & accessibility:** Full keyboard-only traversal, visible focus rings on every background, `Escape`/focus-return on overlays, `200%` browser zoom, `prefers-reduced-motion`, and dark/light theme parity (when themed).
 - **States & adversarial data:** `SKILL.md`'s canonical state set (`loading`, `empty`, `filtered-zero`, `error`, `partial/stale`, `disabled`, `permission-limited`, `pending/submitting`), slow/failed mutation rollback + double-click submit guard, URL refresh/Back persistence, long unbroken strings, and missing optional fields.
 - **Runtime health:** Browser console errors/warnings, hydration warnings, broken network/asset loads, and available automated checks (tests, lint, axe, Lighthouse).
@@ -56,8 +49,8 @@ Start or open the rendered UI and inspect:
 ### 2. Source-Only Audit Fallback (When `Review access: source/repo-only`)
 When no browser or dev server can be run, explicitly audit the code for:
 - No-op or stubbed handlers (`onClick={() => {}}`, `href="#"`, `console.log` actions, hardcoded unread counts/metrics).
-- Non-semantic interactive tags (`<div onClick>`), missing `type="button"` inside `<form>`, missing `<label>`/`htmlFor` or icon `aria-label`, and `outline-none` without `focus-visible` indicator.
-- Missing `min-w-0` on flex/grid text wrappers, missing `shrink-0` on icons/avatars, fixed `h-*` on dynamic text, `100vw`, `h-screen`, `overflow-x-hidden` above `sticky` elements, or `position: fixed` overlays trapped inside `transform` / `backdrop-filter` ancestors.
+- Non-semantic interactive tags (`<div onClick>`), missing `type="button"` inside `<form>`, missing `<label>`/`htmlFor` or icon `aria-label`, and removed outlines without a real `focus-visible` outline.
+- Missing `min-w-0` on flex/grid text wrappers, missing `shrink-0` on icons/avatars, fixed `h-*` on dynamic text, magic pixel offsets, arbitrary `z-[9999]`, `key={index}` on reorderable lists, `100vw`, `h-screen`, `overflow-x-hidden` above `sticky` elements, or `position: fixed` overlays trapped inside `transform` / `backdrop-filter` ancestors.
 - Mixed hardcoded colors (`bg-white`, `text-gray-900`) alongside theme tokens, missing `color-scheme`, dynamic Tailwind string interpolation, missing `tabular-nums` on aligned/live figures, or `transition-all` / unguarded motion ignoring `prefers-reduced-motion`.
 - Missing `loading` / `empty` / `error` render branches and uniform 3-item happy-path mock arrays.
 
@@ -67,18 +60,3 @@ Report verification honestly:
 Verification performed: [rendered widths, keyboard path, states, automated/static checks]
 Not verified: [any unrun viewports, screen-reader audio, live API/network states, etc.]
 ```
-
-## Implementation Red Flags
-
-- Hardcoded repeated JSX blocks instead of structured data mapping—or 3-item `Acme Corp` mock arrays hiding overflow and zero/many states.
-- Potemkin controls that do nothing, or KPI totals contradicting adjacent table counts.
-- Matryoshka nested `border + shadow + bg` wrappers and uniform `p-6 gap-6` spacing across all hierarchy levels.
-- Missing `min-w-0` on flex/grid children (breaking `truncate`/wrapping) or missing `shrink-0` on flex icons/avatars.
-- `100vw` horizontal scrollbars, fixed `100vh`/`h-screen` mobile clipping, or root `overflow-x: hidden` breaking `position: sticky` and clipping focus rings.
-- `position: fixed` modals/popovers trapped inside transformed or `backdrop-blur` parents instead of portaled.
-- Mixed `bg-white`/`text-slate-*` utilities breaking dark mode, missing `color-scheme`, or glaring `#FFF`-on-`#000` uncalibrated dark surfaces.
-- Dynamic Tailwind interpolation (`` `bg-${color}-500` ``), `!important` wars, magic pixel offsets (`top: -17px; left: 243px`), or arbitrary `z-[9999]` stacking sprawl.
-- `transition-all` layout thrashing, animated `filter: blur()`, perpetual card animation loops, or `useState`-driven scroll/pointer handlers.
-- Missing `tabular-nums` on numeric tables/counters, `<16px` mobile inputs triggering iOS zoom, or fixed heights clipping wrapped/zoomed text.
-- `<button>` without `type="button"` inside `<form>`, nested interactive elements (`<button>` inside `<a>`), clickable `<div>`s, or custom selects/dialogs built without WAI-ARIA keyboard contracts.
-- SSR hydration hazards (`Date.now()`, `Math.random()`, `window`/`localStorage` render branches, invalid HTML nesting) or loading skeletons that jump height on data arrival.

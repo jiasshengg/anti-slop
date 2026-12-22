@@ -52,4 +52,5 @@ Auditing seven local "anti-generic / high-taste" skills side by side exposes why
 - Catches **both** first-order LLM defaults and second-order "taste-template" overcorrections.
 - Separates falsifiable defects (comprehension, data truth, accessibility, optical strain, recovery, layout fragility) from valid style choices.
 - Scales ceremony proportionally (4-line light check for small fixes; capped full findings + grouped 1-liners for screen reviews; 6-point pre-flight for new UI).
+- Treats sameness across unrelated products as a failure in its own right, and uses random starting constraints to counter it.
 - Preserves domain personality whenever it earns its place.

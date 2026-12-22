@@ -1,5 +1,7 @@
 # Worked Examples (Calibrated Output Shapes)
 
+These examples show output shape and level of detail. Their products are operational tools; do not copy their visual choices into other work.
+
 Use these three compact models to match ceremony to task size (`SKILL.md` Operating Rule). Never expand trivial issues into 9-field blocks.
 
 ## 1. Small / Single-Component Fix (Light Path)
@@ -74,5 +76,5 @@ Pre-flight plan (API Key Management View):
 3. Subtraction list: Omit unbacked global search, notification bell, and decorative sparklines.
 4. Surface & spatial rhythm: Inline scope/last-used scanning in table; modal dialog ONLY for one-time secret reveal and typed-name revocation confirm; single flat table surface (no card-in-card wrapper).
 5. States & adversarial data: Handle loading skeleton, load/revoke error recovery, permission-limited read-only viewer, 0 keys (empty state + docs link + Create CTA), 1 key, 80 keys, long descriptions (`min-w-0`), middle-truncated monospace key ID (`sk_live_...9f2a`) with copy button, and pessimistic revoke lock.
-6. Earned visual direction: High-stakes security admin view—reuse existing neutral system tokens and monospace credential styling; skip decorative aesthetic risk.
+6. Chosen visual direction: Existing design system, so no new direction needed. High-stakes security admin view—reuse existing neutral system tokens and monospace credential styling; skip decorative aesthetic risk.
 ```
