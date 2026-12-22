@@ -1,53 +1,42 @@
 # Debate Summary
 
-This skill was synthesized from seven subagent perspectives:
+This skill was originally synthesized from seven specialist perspectives—and subsequently sharpened by a five-agent research swarm auditing empirical 2024–2026 AI UI slop, perceptual optics, Potemkin UX, second-order taste overcorrections, and agent prompt ergonomics:
 
-- UI Fundamentals Researcher
-- Product UX Designer
-- Frontend Implementation Specialist
-- Accessibility Reviewer
-- Design System Reviewer
-- Anti-AI-Slop Critic
-- Skeptical Senior Designer
+- UI Fundamentals & Perceptual Optics Researcher
+- Product Truth & Temporal UX Researcher
+- Frontend DOM/CSS Implementation Specialist
+- Accessibility & Dark-Mode Polarity Reviewer
+- Design System & Token Architect
+- Empirical Anti-AI-Slop & Counter-Slop Critic
+- Skill Ergonomics & Skeptical Senior Designer
 
-## Where The Subagents Agreed
+## Where The Specialists Agreed
 
-- UI quality starts with product purpose, not surface polish.
-- Timeless principles are not the same as style preferences.
-- Accessibility is baseline usability, not a final compliance pass.
-- State coverage is part of the design: loading, empty, error, disabled, selected, focused, long-content, permission, success, and destructive states.
-- Implementation details affect perceived quality: brittle CSS, fake controls, layout shift, missing semantics, and unverified responsive behavior make even attractive UI feel unfinished.
-- Design systems should encode component behavior, accessibility, density, state logic, and usage rules, not just colors and rounded corners.
-- AI-generated UI often fails through fake specificity: generic SaaS copy, decorative dashboards, placeholder metrics, and layouts that only work with perfect demo content.
-- Familiar patterns are not the problem. Unearned patterns are.
+- UI quality starts with product truth and the user's real object, not surface chrome.
+- LLMs generate UI slop because of distributional convergence on common starter templates *and* token-space visual blindness (writing CSS without seeing rendered geometry, contrast, or overflow).
+- Fighting default AI slop with rigid aesthetic bans produces **second-order slop**—forcing editorial serifs, gallery spacing, warm-cream/terracotta clichés, or fake `[ SYS // 01 ]` terminal cosplay onto incompatible operational workflows.
+- Potemkin chrome (dead search bars, fake notification bells, ungrounded `+12.4%` KPI deltas, tautological subtitles, and 3-item `Acme Corp` mock arrays) is a functional trust defect, not a minor polish issue.
+- State coverage and temporal ergonomics are core design: canonical empty/filtered-zero/loading/error/permission states, right-sized editing surfaces (inline vs. drawer vs. modal vs. route), blast-radius-proportional undo/confirmation, post-delete focus continuity, and URL state persistence.
+- Optical and DOM craft are measurable without aesthetic dogma: `intra-group < inter-group` spacing ratios, ≤2 default nested enclosures, `tabular-nums` on aligned/live figures, dark-mode luminance elevation without halation, `min-w-0` flex/grid guards, and native semantic controls.
 
-## Where They Disagreed
+## Productive Tensions Preserved
 
-- **Whitespace and density:** Fundamentals and critics warned against cramped layouts, while product and skeptical perspectives argued dense expert tools can be higher quality than spacious ones.
-- **Cards:** Critics warned about card spam; design-system review argued cards are valid for bounded repeated objects, modals, and surfaced tools.
-- **Consistency:** Accessibility and design systems valued consistency; the skeptical designer warned that sameness can erase product fit and personality.
-- **Decoration:** Critics treated decoration as suspicious; the skeptical designer defended personality when it supports brand, user enjoyment, domain recognition, or trust.
-- **Abstraction:** Implementation and design-system perspectives favored reusable components; product and skeptical perspectives warned premature abstraction can freeze bad UX.
-- **Novelty:** UI fundamentals valued familiar controls; skeptical and product perspectives allowed unusual layouts when they improve task fit or brand expression.
+- **Whitespace vs. scan density:** Spacious layouts aid occasional framing; dense workbenches keep actionable rows above the `1280×720` fold for daily operators. Both satisfy `intra-group < inter-group` proximity ratios.
+- **Cards vs. flat planes:** Cards work for bounded independent objects; nested matryoshka borders around continuous workflows waste viewport and flatten hierarchy.
+- **Consistency vs. personality:** Behavioral invariants (focus, keyboard, status meanings, contrast, labels) stay strict while visual expression adapts to domain character.
+- **Deterministic controls vs. AI assistance:** Finite structured attributes belong in 1-click deterministic filters/tables; open-ended unstructured synthesis earns contextual, inspectable AI assistance.
 
 ## Ideas Rejected
 
-- "Make it modern." Rejected because it does not identify a user, defect, workflow, or quality criterion.
-- "Make it premium." Rejected because it often becomes low contrast, giant spacing, dark gradients, or decorative glass when those choices are not tied to hierarchy, trust, or task clarity.
-- "Add more cards." Rejected because wrappers do not create hierarchy or product structure.
-- "Remove all personality." Rejected because sterile sameness is another kind of slop.
-- "Ban gradients/cards/Inter/centered layouts." Rejected because fixed aesthetic bans overfit taste.
-- "Accessibility can come later." Rejected because semantics, focus, contrast, labels, and state handling shape component architecture.
-- "Mobile means stacking everything." Rejected because responsive design must preserve priority, grouping, and interaction.
-- "Just use a chatbot." Rejected because repeatable, high-stakes, review-heavy, and comparison tasks often need structured controls.
-- "A design system means every screen uses the same layout." Rejected because consistency is about predictable behavior and component contracts, not sameness.
-- "Use animation for delight." Rejected unless motion explains state change, preserves orientation, confirms causality, or reduces perceived latency.
+- *"Make it modern / clean / sleek / premium."* Names a cluster of stereotypes, not an observable defect.
+- *"Ban Inter, shadcn, Tailwind, cards, modals, or centered layouts."* Primitives and workhorse fonts are not slop; unconfigured defaults and context mismatches are.
+- *"Cure SaaS slop with editorial serifs, `py-32` sections, grain overlays, and GSAP scroll-jacking."* Trades first-order clichés for second-order agency cosplay that harms readability, reduced motion, and operational speed.
+- *"Paint global search, bells, sparklines, and `AI ✨` buttons so the screen looks complete."* Unbacked Potemkin affordances erode user trust.
+- *"Use a 9-field critique block for every minor spacing nit."* Bureaucratic walls of text bury blocking defects; ceremony must scale proportionally to impact.
 
 ## Surviving Conclusions
 
-- Start with the user's job and the product's stakes.
-- Separate defects from taste. A defect harms comprehension, accessibility, task speed, trust, responsiveness, or implementation resilience.
-- Use style as a product decision, not a default.
-- Require concrete critique: issue, consequence, rejected generic fix, better move, tradeoff.
-- Preserve personality when it has a job.
-- Verify real states, real content, accessibility, and responsive behavior before calling UI high quality.
+- Start on the user's real job and subtract unbacked chrome before styling.
+- Separate falsifiable defects from style preferences across both first-order defaults and second-order taste templates.
+- Enforce measurable spatial, typographic, optical, temporal, and DOM resilience rules that hold across any aesthetic.
+- Scale output ceremony to task impact and report rendered vs. static verification honestly.

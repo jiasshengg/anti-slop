@@ -1,124 +1,105 @@
 # Anti-Slop Checklist
 
-Use this when reviewing AI-generated UI or vague UI advice. This file owns product truth, information architecture, content UX, and generic-fix rejection. Use `component-review-checklist.md` for individual component contracts, `accessibility-checklist.md` for detailed accessibility gates, and `implementation-workflow.md` for coding steps.
+Use this file to diagnose AI-generated UI tells, product-truth failures, microcopy bloat, spatial/optical defects, and happy-path data fragility. Start from the canonical `Context Snapshot` and state list in `SKILL.md`. Use `component-review-checklist.md` for per-component contracts, `accessibility-checklist.md` for WCAG/DOM gates, and `implementation-workflow.md` for code and verification steps.
 
-## Product Truth
+## First-Order vs Second-Order Slop Scan
 
-- The screen opens on the user's real workflow, not a generic hero unless the task is a landing page.
-- Labels use domain nouns and real actions, not vague phrases like "unlock insights" or "streamline workflows".
-- Charts, metrics, feeds, badges, avatars, and maps answer a user question.
-- Controls have consequences; tabs, filters, menus, toggles, and CTAs are not fake decoration.
-- Empty, loading, error, disabled, permission, and long-content states are designed.
+Run the **Competitor & Template Swap Test**: if you replaced the brand name and domain nouns, would this UI look like either a default LLM starter template or a generic "agency taste" template?
 
-## Product Context Gate
+### First-Order Default Slop (Statistical Median)
+- **Unrequested dashboard shell:** 4 equal KPI cards (with ungrounded `+12.4%` green pills and unlabeled sparklines) above a chart and table—even when the user's job is triage, editing, or search.
+- **Matryoshka container soup:** Tinted canvas → bordered/shadowed outer card → bordered inner sub-panel → bordered item card → colored pills.
+- **Uniform rhythm & cloning:** Identical `p-6 gap-6` spacing at every hierarchy tier; cookie-cutter `Eyebrow Pill ✨ → Centered Gradient Headline → Dual CTAs → Logo Row → 3 Equal Icon-Box Cards`.
+- **Unconfigured starter tokens:** Raw library defaults shipped with zero domain calibration, paired with indigo/violet glows and decorative `border-left` stripes that impersonate status states.
+- **Potemkin chrome & trust theater:** Inert search/bell/menu icons, pulsing fake "live" dots, fabricated personas ("Sarah Chen", "Acme Corp"), and plausible hardcoded numbers disconnected from data.
 
-Capture or state assumptions for:
+### Second-Order Overcorrection Slop ("Taste-Template" Dogma)
+- **Editorial/luxury cosplay inside tools:** Giant `clamp()` display serifs, single colored italic-serif accent words (*"Operate with *precision*"*), warm-cream/terracotta fallback palettes, and `py-32` gallery spacing applied to repeat-use operational apps, starving above-the-fold data density.
+- **Fake brutalist / HUD cosplay:** Decorative `[ SYS // 01 ]`, `REV 2.6`, ASCII crosshairs, barcodes, scanlines, or ALL-CAPS micro-labels added to products where they carry zero domain, cultural, or editorial meaning.
+- **Bento & double-bezel bloat:** Wrapping linear workflows, forms, or tabular comparisons in nested double-bezel `rounded-[2.5rem]` bento collages with uneven empty dead zones.
+- **Performative motion & scroll-jacking:** Perpetual loops on active cards (self-sorting lists, bouncing chevrons, typewriter inputs, cursor glows), `ScrollTrigger` pinning, `opacity: 0.1` scroll-scrubbed text, or slow `blur()` entrance reveals that delay reading and fail WCAG 2.2.2 / reduced motion.
+- **"Taste-first" contrast loss:** Warm muted gray-on-bone text, low-contrast red accents on black, full-screen SVG noise/grain, or background photos behind body prose pushing effective contrast below 4.5:1.
 
-- Primary user and expertise level
-- Primary job-to-be-done
-- Task frequency
-- Stakes of failure
-- Entry point and next step
-- Device and context constraints
-- Data reality: volume, freshness, permissions, missing data, errors
-- Success measure
-- Existing product personality
+## Product Truth & Potemkin Audit
 
-Ask for missing context only when it would materially change the UI.
+- **Direct workflow entry:** Opens on the user's real object and primary task, not a marketing hero or decorative overview unless requested.
+- **Zero inert chrome:** Every rendered control (global search, notification bell, filter chip, sort header, `...` menu item, avatar menu, `Export` button) triggers real state/navigation or is omitted (or explicitly disabled with an inline reason). No `onClick={() => {}}`, `href="#"`, fake unread count `3`, or toast-only fake exports.
+- **Telemetry grounding ("Compared to what?"):**
+  - Every delta (`+12.4%`, `-$4.2K`) states its baseline window (`vs. prior 30d`, `vs. target`) and uses **domain-accurate polarity** (rising latency, churn, or error rate is bad—never auto-green because the sign is `+`).
+  - Trend sparklines declare time window and unit (with min/max or hover/focus readout so minor noise does not look like an outage).
+  - Composite scores (`Health: 92%`, `AI Score`) expose inputs/thresholds and link to actionable remediation—otherwise replace with direct counts (`6 of 74 docs missing owners`).
+  - Day-0 / `<2` data points show an honest empty comparison (`Needs 7d history`), never fabricated curves or `NaN%`.
+  - Summary KPI totals reconcile mathematically with adjacent charts and table row counts.
 
 ## Information Architecture Review
 
-Map:
+Map before restyling:
+- Core domain objects, relationships, and primary action per object.
+- User entry point, happy path, recovery/undo path, and escape path.
+- Decision-critical fields that must remain visible while acting vs. secondary detail suited for progressive disclosure.
+- Navigation structured around user jobs rather than internal database tables or org charts.
 
-- Core objects and their relationships
-- Primary actions per object
-- User entry points
-- Happy path, recovery path, and escape path
-- What must be visible for decisions
-- What can move into progressive disclosure
-- Whether navigation reflects user goals or internal implementation
+## Content UX & AI-Chrome Discipline
 
-## Content UX
+- **Information-Gain ("Delete It") & 3-Layer Echo Scan:** Check Page Title → Subtitle → Section/Card Title → Empty State. If a subtitle only echoes the heading (`Team Members` → *"Manage your team members and roles"* → `Team Overview`), delete it or replace it with live decision context (`12 active · 2 pending invites`).
+- **Return-Frequency Voice Test:** Reserve welcome banners and value-prop cheerleading (*"Welcome back, Sarah! 👋 Supercharge your day"*) for marketing or dismissible first-run onboarding—never permanent chrome above daily tools.
+- **No-Hype & Competitor-Swap Copy:** Use domain nouns and consequence-specific verbs (`Approve 4 payouts`, `Revoke API key`). Cut buzzwords (*seamless, supercharge, unlock insights, elevate, magic, next-gen*) and formulaic *"It's not just X — it's Y"* filler.
+- **Deterministic vs. Stochastic (`AI ✨`) Control Test:**
+  - Keep deterministic filters, sorts, tables, and direct manipulation primary whenever attributes are structured and finite.
+  - Never slap `✨` badges onto deterministic features or replace 1-click controls with a blank floating chat box.
+  - When AI assistance is genuinely earned (open-ended synthesis, drafting, unstructured search), scope it to the target object, label draft/probabilistic output honestly, and support inspect, edit, cancel, and rollback.
+- **Actionable operational copy:** Explain disabled controls, plan/permission gates, and validation limits at the point of interaction. Error copy must state what failed, whether user input was saved, and the next recovery action. Destructive prompts must name the exact target, blast radius, and reversibility.
 
-- Use domain nouns and action-specific verbs.
-- Show data freshness, timestamps, source, or confidence where trust depends on it.
-- Explain permission limits, plan limits, validation failures, and disabled actions at the point of need.
-- Destructive confirmations should name the object, consequence, reversibility, and next state.
-- Error copy should say what failed, whether work was saved, what to try next, and whether the system will retry.
-- Avoid motivational empty-state copy unless it also provides the next useful action.
+## Visual & Spatial Structure (Aesthetic-Agnostic Tests)
 
-## Visual Structure
+- **Containment depth (≤2 enclosed levels default):** Escalate grouping through *whitespace → alignment → surface tone → border*. Flag 3+ stacked padded/shadowed visual enclosures (canvas → card → inner box → item card) or redundant `border + shadow + fill` on the same wrapper. *(Exception: intentional flat hairline/brutalist grids where 1px rules replace padding gaps as structural dividers rather than box-in-box cards.)*
+- **Proximity ratio (`intra-group < inter-group`):** Label-to-control gap must be tighter than field-to-field gap; internal card padding and item gaps must bind related content more tightly than inter-section spacing (never uniform `p-6 gap-6` everywhere).
+- **Earned equal grids & Bento layouts:** Use equal-width 3-card grids, KPI strips, or Bento mosaics only when items are parallel peers meant for comparison. Flag forced `h-full` empty voids, sequential steps broken into grids, or trivial metadata given equal area to core alerts.
+- **Alignment rails & laptop fold budget:** Trace shared left/right edges across header, filters, and content (eliminate accidental 2–8px padding drift). At `1280×720`, persistent chrome in repeat-use tools must not push the primary working object or first data rows below the fold.
+- **Accent isolation & badge restraint:**
+  - Squint test: primary CTA and active selection must stand out chromatically instead of sharing the exact same saturated brand hue with borders, passive icons, section tints, and pills.
+  - Avoid **badge confetti** (3+ colored pills per row/card in operational lists). On surfaces that display status or alerts, reserve `red`, `amber`, and `green` for semantic severity/state rather than neutral categories like `"Design"` or `"Enterprise"` (intentional multi-hue editorial or brand tag systems are fine when paired with clear labels and WCAG contrast).
+- **Dark-mode optical sanity (when dark theme exists):** Communicate z-elevation with stepped surface luminance rather than vanished black shadows or glaring opaque white borders; avoid sustained `#FFFFFF`-on-`#000000` halation and thin `<400` strokes for body text (except OLED media canvases or explicit high-contrast/forced-colors modes); desaturate/adapt high-chroma accents so they do not vibrate on dark surfaces.
+- **Typography & icon discipline:**
+  - Limit a component to 3–4 clear type roles using weight, tone, and position before adding new sizes (avoid 1px arbitrary font-size sprawl and hero-scale headers inside dense tools).
+  - Cap continuous reading prose at `45–75ch` (`~65ch` target) on `1440px+` screens (do **not** cap data tables, logs, code editors, or toolbars) and check multi-line headings for single-word orphans.
+  - **Icon masking test:** If hiding an icon loses zero recognition/status speed—and hiding the text leaves an arbitrary metaphor (`Sparkles`, `Zap`, `Layers` on every stat/heading)—remove the icon confetti. Never use icon-only controls without accessible names and universally recognized glyphs.
 
-- The primary action has distinct priority.
-- Related elements are grouped by task, not by template.
-- Typography scale matches the surface: hero-scale type is not used inside dense tools.
-- Cards are used for bounded objects or repeated collections, not as default page texture.
-- Color communicates role: action, status, grouping, emphasis, or brand.
-- The palette is not one-note unless that restraint is intentional and still supports status and hierarchy.
-- Icons clarify recognition and do not replace necessary labels.
+## Adversarial Data Stress (7-Class Fixture Pack)
 
-## Real Content Stress
+AI seed arrays default to 3–4 balanced `Acme Corp` items with 18-character titles, round numbers, and 100% populated fields—hiding layout collapse. Test with:
 
-Test the design with:
+1. **Cardinality sweep:** `0` (distinguish true first-run empty from filtered-zero with `[Clear filters]`), `1` (check orphan grid stretch), `2`, and `500+` (pagination/virtualization, sticky headers, `"25 selected on this page"` vs. `"Select all 500"`).
+2. **Unbroken tokens:** Long emails, UUIDs, file paths, and query URLs (verify flex/grid `min-w-0` wrapping/truncation without horizontal blowout or hiding distinguishing ID suffixes).
+3. **Multi-line & localization expansion:** 110-char title next to a 3-char title, `+30%` German/localized button labels, CJK/RTL scripts, and `200%` browser zoom.
+4. **Numeric extremes & skew:** `0`, negative values (`-$14,230.99`), `9,842,190,441`, `null` (`—`, never coerced to `$0`), `tabular-nums` decimal alignment, and `[0, 2, 3, 4200]` chart outliers.
+5. **Sparse optional fields:** Missing avatar, owner, description, due date, and tags (clean fallbacks—never literal `null`, `undefined`, or collapsed row heights).
+6. **Extreme media ratios:** Broken/404 image, `16:1` wide logo, `1:4` tall screenshot, dark transparent PNG on dark surface, dimensioned aspect slots (zero CLS).
+7. **Temporal edge cases:** `Just now`, `5 years ago`, future dates, stale feeds, mixed timezones, and slow-network pending transitions.
 
-- Long names and labels
-- Missing avatars or images
-- Zero results
-- Many rows
-- Large numbers
-- Localized text
-- Narrow mobile widths
-- 200% zoom
-- Permission-restricted users
-- Server errors
-- Slow loading
+## Reject Vague Fixes And Dogmatic Bans
 
-## Reject These Fixes
+Translate every vague prompt or aesthetic prejudice into a falsifiable defect before acting:
 
-- "Make it modern."
-- "Make it beautiful."
-- "Make it premium."
-- "Add cards."
-- "Add gradients."
-- "Add animation."
-- "Make it cleaner."
-- "Use icon-only navigation."
-- "Lower contrast for elegance."
-- "Just use the default component library style."
-
-## Reject These Bans
-
-- "Remove all cards."
-- "Remove all gradients."
-- "Make it minimal."
-- "Make it neutral."
-- "Remove illustration."
-- "Use less color."
-- "Make it more serious."
-- "Avoid personality."
-
-Translate each fix or ban into a concrete defect before acting.
-
-## Finding Format
-
-Use the output format defined in `SKILL.md`. Use the full format for high-impact findings and group minor findings.
+- **Reject vague fixes:** *"Make it modern / clean / sleek / premium"*, *"Add cards / gradients / glass / animation"*, *"Put it in a modal"*, *"Add an AI ✨ assistant"*, *"Lower contrast so it feels calm"*, *"Fill it with mock KPIs so it looks complete."*
+- **Reject dogmatic bans:** *"Remove all cards / gradients / modals / sparklines / illustrations"*, *"Ban Inter / Geist / Tailwind / shadcn / Lucide / em dashes"*, *"Never center hero text"*, *"Never use Bento grids"*, *"Strip all personality."* *(Primitives and fonts are not slop; unconfigured defaults and context mismatches are.)*
 
 ## Bad vs Good Critique
 
 ```text
-Bad: Make this dashboard cleaner.
-Why bad: Names a taste preference, not an observed defect.
-Better: The filter panel, chart legend, and export action compete at the same visual weight; reduce secondary control emphasis so the report status and export path are scannable first.
+Bad: Make this dashboard cleaner and less AI-looking.
+Why bad: Names a vibe without diagnosing product truth or visual hierarchy.
+Better: The top 4 KPI tiles repeat ungrounded "+12%" green pills with no baseline period and push the delayed-shipments table below the 1280×720 fold; remove unbacked KPIs (or collapse into inline status counts with "vs. yesterday") so actionable rows open above the fold.
 ```
 
 ```text
-Bad: Add gradients to make it modern.
-Why bad: Adds a style before identifying a defect.
-Better: The empty state has no next action; add a short explanation, one primary setup action, and a secondary import path before considering illustration or color treatment.
+Bad: Ban Inter and shadcn cards; switch to warm cream, editorial serifs, and py-32 sections.
+Why bad: Replaces first-order SaaS clichés with second-order editorial cosplay that harms dense operational scanning.
+Better: Keep the existing sans typeface for dense legibility, enable tabular-nums on financial columns, remove two redundant nested card borders around the table, and tighten label-to-value spacing relative to row-to-row spacing.
 ```
 
 ```text
-Bad: Remove all illustration.
-Why bad: Bans expression without proving harm.
-Better: Replace the generic AI illustration because it does not show the product domain; use a real product state, domain object, or remove the image if it does not aid comprehension.
+Bad: Remove all badges and icons.
+Why bad: Blanket ban destroys useful status scanning along with decoration.
+Better: Each row currently renders 4 colored pills (department, plan, region, status) plus decorative Sparkles/Layers icons, burying overdue alerts; render neutral metadata as plain text columns and reserve high-chroma red/amber badges + warning icons strictly for actionable exceptions.
 ```

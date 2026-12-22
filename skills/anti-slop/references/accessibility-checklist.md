@@ -1,67 +1,54 @@
 # Accessibility Checklist
 
-Accessibility is a release gate for interactive UI.
+Accessibility is a non-negotiable release gate for interactive UI. Default checks target **web HTML/CSS/ARIA**; for React Native or native mobile apps, map these gates to platform accessibility roles/labels/states, focus order, Dynamic Type scaling, `44×44pt` / `48×48dp` hit targets, and OS reduced-motion settings.
 
-## Minimum Gates
+## Release Gates
 
-- Text contrast meets WCAG 2.2 AA: 4.5:1 for normal text, 3:1 for large text and meaningful UI graphics.
-- Focus indicators are visible, not removed, and have at least 3:1 contrast against adjacent colors.
-- Touch targets are at least 24 by 24 CSS pixels minimum; prefer 44 by 44 where layout allows.
-- At 200% zoom, content remains usable without two-dimensional scrolling except for data tables, maps, canvas tools, and other intrinsically two-dimensional surfaces.
-- Custom dialogs, menus, tabs, comboboxes, and popovers follow WAI-ARIA Authoring Practices keyboard behavior or use a proven accessible primitive.
-- Reduced-motion preferences are respected for nonessential animation.
+1. **Semantics & Landmarks**
+   - Prefer native interactive elements (`<button>`, `<a href>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`, `<details>`) over custom ARIA widgets.
+   - Expose clear page structure via landmarks (`<main>`, `<nav>`, `<header>`, `<aside>`) and a logical, non-skipped heading outline (`<h1>`–`<h6>`).
+   - Use `<table>` (`<th>` with `scope="col"` / `scope="row"`) for tabular data and semantic lists (`<ul>`/`<ol>`) where item count and list grouping matter.
+   - Custom dialogs, menus, tabs, comboboxes, accordions, and popovers must implement full WAI-ARIA Authoring Practices keyboard + state contracts (or use a battle-tested accessible primitive).
 
-## Semantics
+2. **Keyboard, Focus & Pointer Independence**
+   - Every interactive control is reachable via `Tab` / arrow keys in logical visual order (never use `tabIndex > 0`) and operable with standard keys (`Enter`/`Space` for buttons, arrow keys for menus/tabs/radios, `Escape` for dismissible overlays).
+   - Focus indicators (`:focus-visible`) are unmistakable against every surface and state with **at least 3:1 contrast** against adjacent colors—never stripped without an accessible replacement or clipped by `overflow: hidden` / sticky headers.
+   - Modal overlays trap focus while open, dismiss on `Escape` (respecting dirty-form guards), and restore focus to the trigger on close; deleting an item moves focus deterministically to a neighbor or fallback CTA rather than dropping to `<body>`.
+   - Zero hover-only, drag-only, or multipoint-gesture-only actions without an accessible keyboard and single-pointer alternative.
+   - Pointer/touch targets meet **24×24 CSS px minimum** (WCAG 2.5.8), preferring **44×44 CSS px** for primary and mobile controls.
 
-- Use native controls before custom ones.
-- Headings form a logical document outline.
-- Landmarks identify main regions.
-- Tables are used for tabular data.
-- Lists are real lists when list semantics matter.
-- Dialogs, menus, tabs, comboboxes, and popovers follow established patterns.
+3. **Names, Labels & Announcements**
+   - Every form control has a persistent visible `<label>` bound via `htmlFor`/`id` (or explicit programmatic label when space is genuinely constrained—never placeholder-only).
+   - Icon-only buttons and controls carry descriptive accessible names (`aria-label`); decorative SVGs/icons set `aria-hidden="true"`.
+   - Repeated row/card actions include target context (`"Edit invoice 1042"`, not twenty identical `"Edit"` or `"More"` buttons).
+   - Dynamic async feedback (filter result counts, background save failure, deleted row confirmation) announces concisely via `aria-live="polite"` / `role="status"` or `role="alert"`.
 
-## Keyboard And Focus
+4. **Contrast, Color & Dark-Mode Optics**
+   - Meet **WCAG 2.2 AA minimum luminance contrast**: **4.5:1** for normal text (including muted metadata, placeholders if carrying unique hints, badges, and text over gradients/images) and **3:1** for large text (`>=18pt` / `24px`, or `>=14pt` / `18.66px` bold) and meaningful UI boundaries/icons/chart series.
+   - Never rely on color alone to convey required fields, errors, selection, status severity, or chart series (pair with text, icon, pattern, or shape).
+   - Do not accept low-contrast gray-on-cream, gray-on-slate, grain/noise overlays, or unverified background imagery as a "minimal/premium" shortcut.
+   - **Dark-mode optical comfort (beyond raw WCAG math):** WCAG 2 treats polarity symmetrically and does not catch light-on-dark glare. Avoid sustained `#FFFFFF`-on-`#000000` halation (except OLED media canvases or explicit high-contrast/forced-colors modes), thin `<400` font strokes that break up on dark fields, and hyper-saturated neon reds/blues/violets on near-black that trigger retinal vibration (chromostereopsis).
 
-- Every interactive element is reachable by keyboard.
-- Controls are usable with expected keys.
-- Focus indicators are visible against every background and state.
-- Dialog focus is trapped when modal and restored on close.
-- Escape closes dismissible overlays.
-- No interaction requires hover, drag, or pointer precision only.
+5. **Forms, Validation & Error Recovery**
+   - State required fields, units, and input constraints upfront before the user submits.
+   - Bind field errors programmatically (`aria-invalid="true"` + `aria-describedby` pointing to inline error text), preserve all user input on failure, and move focus to the first invalid field (or top error summary on long forms).
+   - Never report blocking validation or mutation errors exclusively via auto-dismissing toasts.
 
-## Names And Labels
+6. **Motion, Reflow & Zoom**
+   - Honor `prefers-reduced-motion: reduce` by disabling or replacing nonessential movement, parallax, scroll-scrubbing, and auto-looping animations; satisfy WCAG 2.2.2 (Pause, Stop, Hide) for any moving content lasting >5 seconds.
+   - Motion must never be the sole carrier of state change.
+   - At **200% browser zoom** and narrow mobile widths (`320px–375px`), all content and sticky chrome/modals remain readable and operable without clipping, overlap, or two-dimensional scrolling (except intrinsically 2D surfaces like data tables, maps, or canvases).
 
-- Inputs have associated labels.
-- Icon buttons have accessible names.
-- Repeated actions include context, such as "Edit invoice 1042".
-- Ambiguous labels like "More", "Submit", and "Click here" are avoided or contextualized.
-- Placeholder text is not the only label.
+## Fast Code-Smell Triggers (Source Review)
 
-## Contrast And Color
+Scan JSX/HTML/CSS directly for these high-frequency AI accessibility defects:
 
-- Body text, muted text, links, icons, focus rings, errors, badges, chart labels, selected states, and text over images are readable.
-- Color is not the only channel for required, selected, status, error, or chart information.
-- Low contrast is not accepted as a premium styling shortcut.
-
-## Motion
-
-- Nonessential motion respects `prefers-reduced-motion`.
-- Motion is not required to understand state.
-- Avoid mandatory parallax, scroll-jacking, looping backgrounds, and animated counters that impair orientation.
-
-## Forms And Errors
-
-- Required fields and constraints are clear.
-- Errors are associated with fields.
-- Complex forms provide an error summary when useful.
-- User input is preserved after failure.
-- Toasts are not the only place where blocking errors appear.
-- Focus moves intentionally after blocking validation errors.
-
-## Responsive And Zoom
-
-- Test narrow mobile widths.
-- Test 200% browser zoom.
-- Text does not clip or overlap.
-- Touch targets are large and spaced enough.
-- Sticky headers, toolbars, filters, modals, and nav remain usable.
+- `<div onClick>` / `<span onClick>` without native `<button>`/`<a>`, `role`, `tabIndex={0}`, and `onKeyDown` (`Enter` + `Space`).
+- `outline-none` / `outline: 0` without a paired `focus-visible:ring-*` or `focus-visible:outline-*` style.
+- Hover-only controls (`opacity-0 group-hover:opacity-100` or `hidden group-hover:flex`) without `focus-within:` visibility and a touch-accessible action path.
+- Icon `<button>` containing only `<SvgIcon />` with no `aria-label` or visually hidden text.
+- `<input placeholder="...">` with no `<label htmlFor="...">` or `aria-label`.
+- `<button>` inside `<form>` missing `type="button"` (causes accidental submit).
+- Positive `tabIndex` (`tabIndex={1}`), nested interactive tags (`<button>` inside `<a>`), or `aria-hidden="true"` on a focusable element.
+- Fixed heights (`h-10`, `max-h-24 overflow-hidden`) on containers holding multi-line text, error messages, or zoomed labels.
+- Hand-rolled modal/dropdown `<div>` missing focus trap, `Escape` handler, outside-portal layering, and trigger focus restoration.
